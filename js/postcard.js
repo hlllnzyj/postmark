@@ -8,7 +8,7 @@ const routes = [
 ];
 
 
-// Both the gallery and the visitor preview use the same postal animation.
+// The gallery animation closes the viewer without sending anything.
 async function animatePostcard(card, postmark) {
   if (galleryMotion.matches) return;
   // Choose a different flight from the previous one.
@@ -32,23 +32,4 @@ async function animatePostcard(card, postmark) {
   await flight.finished;
   stamp.cancel();
   flight.cancel();
-}
-
-
-// GitHub Pages uses the i6 endpoint. On i6 and local PHP servers use a relative URL.
-let postboxURL = "correspondence.php";
-
-async function configurePostbox() {
-  const response = await fetch("postbox.json", { cache: "no-store" });
-  if (!response.ok) throw new Error("Missing Postbox configuration");
-  const config = await response.json();
-  if (location.origin === config.githubPagesOrigin) {
-    const endpoint = new URL(config.i6Endpoint);
-    if (endpoint.protocol !== "https:" && endpoint.hostname !== "127.0.0.1") {
-      throw new Error("The Postbox requires HTTPS");
-    }
-    postboxURL = endpoint.href;
-  } else if (location.hostname.endsWith(".github.io")) {
-    throw new Error("GitHub Pages origin is not configured");
-  }
 }

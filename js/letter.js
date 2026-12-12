@@ -2,15 +2,9 @@
 const upload = document.querySelector("#upload");
 const localPhoto = document.querySelector("#local-photo");
 const statusLine = document.querySelector("#letter-status");
-const mailbox = document.querySelector("#mailbox");
-const mailboxStatus = document.querySelector("#mailbox-status");
 const preview = document.querySelector("#letter-preview");
 const actions = document.querySelector("#letter-actions");
-const mail = document.querySelector("#mail-letter");
-let endpoint;
-let draft;
 let imageData;
-let online = false;
 
 function today() {
   const date = new Date();
@@ -67,28 +61,6 @@ function createCard(entry, source) {
   return card;
 }
 
-async function loadLetters() {
-  mailboxStatus.textContent = "Private preview only. Open the hosted site to mail and read postcards.";
-  if (location.protocol === "file:") return;
-  try {
-    await configurePostbox();
-    endpoint = new URL(postboxURL, document.baseURI).href + "?letters=1";
-    const result = await fetch(endpoint, { cache: "no-store", credentials: "omit" });
-    if (!result.ok) throw new Error();
-    const data = await result.json();
-    for (const entry of data.letters) {
-      mailbox.append(createCard(entry, endpoint + "&image=" + encodeURIComponent(entry.id)));
-    }
-    online = data.uploads === true;
-    mail.disabled = !online;
-    mailboxStatus.textContent = online
-      ? (mailbox.children.length ? "" : "The first postcard is yet to arrive.")
-      : "Photo uploads are unavailable. You can still preview a postcard.";
-  } catch {
-    mailboxStatus.textContent = "The mailbox is offline. You can still preview a postcard.";
-  }
-}
-loadLetters();
 
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -96,7 +68,7 @@ form.addEventListener("submit", event => {
     statusLine.textContent = "Wait for your photograph to appear before previewing.";
     return;
   }
-  draft = {};
+  const draft = {};
   for (const key of ["place", "date", "note", "signature"]) {
     draft[key] = form.elements[key].value.trim();
     if (!draft[key]) {
@@ -109,14 +81,13 @@ form.addEventListener("submit", event => {
   preview.replaceChildren(createCard(draft, imageData));
   preview.querySelector("blockquote").tabIndex = 0;
   actions.hidden = false;
-  statusLine.textContent = online ? "Private preview" : "Private preview only. Mailing is unavailable.";
+  statusLine.textContent = "Private preview";
   preview.focus();
   prepareDownload(draft, imageData);
 });
 
 function editLetter(clear) {
   clearDownload();
-  draft = null;
   preview.replaceChildren();
   actions.hidden = true;
   form.hidden = false;
@@ -136,35 +107,4 @@ document.querySelector("#edit-letter").onclick = () => {
 document.querySelector("#delete-letter").onclick = () => {
   editLetter(true);
   upload.focus();
-};
-
-mail.onclick = async () => {
-  if (!draft || !online || mail.disabled) return;
-  const buttons = actions.querySelectorAll("button");
-  buttons.forEach(button => button.disabled = true);
-  statusLine.textContent = "Mailing your postcard…";
-  let result;
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      credentials: "omit",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...draft, photo: imageData, publish: true })
-    });
-    result = await response.json();
-    if (!response.ok || !result.id) throw new Error();
-  } catch {
-    buttons.forEach(button => button.disabled = false);
-    statusLine.textContent = result?.error || "Couldn’t confirm publication. Your draft is still here.";
-    return;
-  }
-
-  const card = preview.firstElementChild;
-  await animatePostcard(card, card.querySelector(".seal")).catch(() => {});
-  card.querySelector("blockquote").removeAttribute("tabindex");
-  mailbox.prepend(card);
-  mailboxStatus.textContent = "Your postcard is public.";
-  editLetter(true);
-  buttons.forEach(button => button.disabled = false);
-  document.querySelector("#mailbox-title").focus();
 };

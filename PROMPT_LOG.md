@@ -1,4 +1,4 @@
-﻿# POSTMARK prompt log
+# POSTMARK prompt log
 
 ## 001 — 2026-12-12
 
@@ -189,7 +189,7 @@ Reviewed six visual references and the photo collection. Built the responsive ho
 4.apply "polaroid frames / tone" to the cover photos in the index.html
 5.adjust the size of the photos. you can either resize to make the photo and the text in the same frame, or crop the size. all photo sizes should be identical
 6.add the japanese characters for tokyo/osaka and korean for seoul/busan
-7.add a footer that is a diff color that has c.Helen Yu; the name of the site(POSTMARK), and the "back to top" button
+7.add a footer that is a diff color that has c.[author credit removed]; the name of the site(POSTMARK), and the "back to top" button
 ~~~~
 
 Added four shuffled covers with six-second timing, unified photo frames, bilingual captions, an undated seal and a contrasting footer with smooth scrolling. Paired the letter and cover on wide screens.
@@ -474,8 +474,8 @@ Added shared public settings and changed the static client to use the i6 PHP end
 ## 020 — 2026-12-12
 
 ~~~~text
-i6.cims.nyu/postmark;
-https://hlllnzyj.github.io/postmark
+[Deployment URL removed]
+[Deployment URL removed]
 
 but these are not uploaded yet. this is just planned urls and may have difference
 ~~~~
@@ -485,10 +485,10 @@ Configured the planned Pages origin and tested it against local PHP. Documented 
 ## 021 — 2026-12-12
 
 ~~~~text
-[https://i6.cims.nyu/\~hy3038/postmark](https://i6.cims.nyu/~hy3038/postmark)
+[Deployment URL removed]
 ~~~~
 
-Configured the shared endpoint for hy3038 using NYU’s documented i6.cims.nyu.edu hostname. Verified simulated client routing and local PHP cross-origin behavior. Live testing awaits deployment.
+Configured the shared endpoint for [account removed] using NYU’s documented i6.cims.nyu.edu hostname. Verified simulated client routing and local PHP cross-origin behavior. Live testing awaits deployment.
 
 ## 022 — 2026-12-12
 
@@ -550,3 +550,11 @@ in index.html, make the city index photo size smaller a bit
 ~~~~
 
 Centered the homepage city grid at 92% width, preserving the existing crops, caption typography and hero.
+
+## 028 — 2026-12-12
+
+~~~~text
+make sure and delete in every md and other text that involves my netid, username, idname, any administrator passwords, private configuration files, pending submissions, visitor email addresses, and other sensitive data from Git.
+~~~~
+
+Redacted identifying text, cleared the local deployment settings, and excluded private files from future commits. No Git checkout was available to inspect prior commits or a remote.

@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POSTMARK — A Letter</title>
-  <meta name="description" content="A letter from POSTMARK by Helen Yu.">
+  <meta name="description" content="A letter from POSTMARK.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Sans:ital,wght@0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/reveal.js"></script>
-  <script defer src="js/postcard.js"></script>
   <script defer src="js/cover.js"></script>
   <script defer src="js/download.js"></script>
   <script defer src="js/letter.js"></script>
@@ -92,7 +91,7 @@
           <p>POSTMARK began as a little collection of places I love and moments I wish to keep. To me, traveling is not always about discovering somewhere new, but finding something new in somewhere familiar.</p>
           <p>I've shared a little of my world with you, and now I'd love to discover a little of yours. Wherever you may be, there's always a story worth sharing.</p>
           <p>Perhaps this is the beginning of our correspondence.</p>
-          <p class="signature">Helen Yu</p>
+          <p class="signature">POSTMARK</p>
         </div>
         <div class="seal" aria-hidden="true">Japan<span>Postmark</span>Korea</div>
       </section>
@@ -122,18 +121,16 @@
             <textarea id="letter-note" name="note" rows="4" required maxlength="300" placeholder="Dear Postmark,"></textarea>
             <label for="letter-name" class="label">Signature</label>
             <input id="letter-name" name="signature" required maxlength="40" placeholder="A name or pen name">
-            <p class="hint">Preview your postcard to save it as an image or mail it to the public mailbox.</p>
+            <p class="hint">Preview your postcard and save it as an image. Your photograph and message stay on your device.</p>
             <button class="mail-action">Preview postcard</button>
           </div>
         </div>
       </form>
-      <noscript>Enable JavaScript to write a postcard and read the mailbox.</noscript>
+      <noscript>Enable JavaScript to preview and download your postcard.</noscript>
       <p id="letter-status" role="status"></p>
       <div id="letter-preview" tabindex="-1"></div>
       <div id="letter-actions" hidden>
-        <p>Downloading keeps your postcard private. Mailing makes your photo, message, signature, place and date public immediately. Only share a photo you have permission to publish.</p>
         <a id="download-letter" class="mail-action" download="postmark.png" hidden>Download postcard ↓</a>
-        <button class="mail-action" id="mail-letter" disabled>Mail postcard ↗</button>
         <button id="edit-letter">Rewrite</button>
         <button id="delete-letter">Delete draft</button>
       </div>
@@ -142,8 +139,7 @@
     <section class="letters" aria-labelledby="mailbox-title">
       <p class="label">Incoming mail</p>
       <h2 id="mailbox-title" tabindex="-1">The Mailbox.</h2>
-      <p id="mailbox-status" role="status"></p>
-      <div id="mailbox"></div>
+      <p class="mailbox-note">One day, this mailbox may hold postcards from around the world. For now, you can preview yours above and download a copy to keep.</p>
     </section>
 
     <template id="visitor-card">
@@ -163,7 +159,7 @@
   </main>
 
   <footer class="line label">
-    <span>© Helen Yu</span>
+    <span>© POSTMARK</span>
     <strong>POSTMARK</strong>
     <a href="#top">Back to top ↑</a>
   </footer>

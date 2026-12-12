@@ -500,12 +500,11 @@ body:has(dialog[open]) { overflow: hidden; }
   background: transparent;
 }
 #note { resize: vertical; }
-#privacy, #note-status, #board-status { font-size: .9rem; }
+#privacy, #note-status { font-size: .9rem; }
 #send-note { background: var(--red); color: var(--paper); padding: .65rem 1rem; justify-self: start; }
 #send-note:hover { background: var(--ink); }
 #send-note:disabled { opacity: .7; cursor: wait; }
 #correspondence h3 { margin: var(--space) 0 1rem; }
-#board { display: grid; gap: 1.25rem; }
 .reader-card { margin-top: 1rem; }
  .reader-card > img { max-width: 19rem; }
 .reader-card > div { align-self: center; overflow-wrap: anywhere; }
@@ -547,20 +546,14 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: 1.1cqw;
   opacity: 0;
 }
-#board .seal { opacity: 1; }
 .reader-card blockquote {
   border-block: 1px solid var(--taupe);
   padding: .7rem 0;
 }
 .reader-card p:last-child { font-style: italic; text-align: right; }
 #draft-controls { margin: 1rem 0; text-align: center; }
-#mail-warning { margin-bottom: .7rem; font-size: .9rem; }
 #draft-controls button { padding: .65rem 1rem; }
-#publish { background: var(--red); color: var(--paper); }
-#publish:hover { background: var(--ink); }
-#draft-controls button:disabled { opacity: .6; cursor: default; }
 #discard { color: var(--red); }
-#board-status:focus { outline: none; }
 @media (max-width: 720px) {
   .reader-card > div { border-left: none; }
   .reader-card .postage { height: 27cqw; }
@@ -600,7 +593,7 @@ body:has(dialog[open]) { overflow: hidden; }
   margin-right: .5rem;
   cursor: pointer;
 }
-.letters .hint, #letter-status, #mailbox-status, #letter-actions p { font-size: .88rem; }
+.letters .hint, #letter-status { font-size: .88rem; }
 .letters fieldset {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -636,8 +629,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .letters .reader-card .seal { opacity: 1; }
 .letters .seal span { width: 8em; font-size: 1.1em; overflow-wrap: anywhere; line-height: 1.25; }
 
-#mailbox-title { scroll-margin-top: 1rem; }
-#mailbox-title:focus { outline: none; }
 @media (max-width: 920px) {
   .letters fieldset { grid-template-columns: minmax(0, 1fr); }
 }
@@ -698,3 +689,4 @@ body:has(dialog[open]) { overflow: hidden; }
 :is(#preview, #letter-preview) .reader-card p:last-child {
   font-size: clamp(.6rem, 2.6cqw, 1rem);
 }
+.mailbox-note { max-width: 58ch; margin-top: 1rem; font-style: italic; }

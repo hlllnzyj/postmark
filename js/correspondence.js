@@ -6,15 +6,9 @@ const selected = document.querySelector("#selected-photo");
 const message = document.querySelector("#note");
 const signature = document.querySelector("#signature");
 const actions = document.querySelector("#draft-controls");
-const publish = document.querySelector("#publish");
-const warning = document.querySelector("#mail-warning");
 const notice = document.querySelector("#note-status");
 const preview = document.querySelector("#preview");
-const board = document.querySelector("#board");
-const boardStatus = document.querySelector("#board-status");
 const pictures = new Map();
-let connected = false;
-let draft = null;
 
 document.querySelectorAll(".chapter").forEach(chapter => {
   const city = chapter.querySelector("h2").textContent;
@@ -29,7 +23,6 @@ document.querySelectorAll(".chapter").forEach(chapter => {
 });
 
 function resetPreview() {
-  draft = null;
   preview.replaceChildren();
   notice.textContent = "";
   actions.hidden = true;
@@ -96,34 +89,6 @@ function addCard(container, entry) {
   container.append(card);
 }
 
-function setAvailability(online) {
-  connected = online;
-  publish.disabled = !online;
-  const info = online
-    ? "Mailing publishes your note and signature immediately in The Postbox. Leave out personal contact details."
-    : "Private preview only. Mailing is unavailable while The Postbox is offline.";
-  document.querySelector("#privacy").textContent = info;
-  warning.textContent = info;
-}
-
-async function loadBoard() {
-  setAvailability(false);
-  boardStatus.textContent = "Open the published website to read and mail postcards.";
-  if (location.protocol === "file:") return;
-  try {
-    await configurePostbox();
-    const response = await fetch(postboxURL, { cache: "no-store", credentials: "omit" });
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    if (!Array.isArray(data.cards)) throw new Error();
-    data.cards.forEach(entry => addCard(board, entry));
-    boardStatus.textContent = board.children.length ? "" : "No postcards yet. Send the first one.";
-    setAvailability(data.instant === true);
-  } catch {
-    boardStatus.textContent = "The Postbox is unavailable. You can still preview a postcard.";
-  }
-}
-loadBoard();
 
 noteForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -132,7 +97,7 @@ noteForm.addEventListener("submit", event => {
     message.focus();
     return;
   }
-  draft = { photo: pictureChoice.value, note: message.value.trim(), signature: signature.value.trim() };
+  const draft = { photo: pictureChoice.value, note: message.value.trim(), signature: signature.value.trim() };
   noteForm.hidden = true;
   notice.textContent = "Private preview";
   addCard(preview, draft);
@@ -154,44 +119,3 @@ document.querySelector("#discard").onclick = () => {
   notice.textContent = "Draft deleted.";
   cityChoice.focus();
 };
-
-publish.addEventListener("click", async () => {
-  if (!draft || !connected || publish.disabled) return;
-  const buttons = actions.querySelectorAll("button");
-  buttons.forEach(button => button.disabled = true);
-  warning.textContent = "Mailing your postcard…";
-  try {
-    const response = await fetch(postboxURL, {
-      credentials: "omit",
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...draft, publish: true })
-    });
-    if (!response.ok || !(await response.json()).published) throw new Error();
-  } catch {
-    buttons.forEach(button => button.disabled = false);
-    warning.textContent = "Couldn’t confirm publication. Your draft is still here. Mailing makes it public.";
-    return;
-  }
-
-  const card = preview.firstElementChild;
-  await animatePostcard(card, card.querySelector(".seal")).catch(() => {});
-  // A retry of a previously mailed draft should not show a second copy.
-  const matching = [...board.children].find(other =>
-    other.querySelector("img").src === card.querySelector("img").src &&
-    other.querySelector("blockquote").textContent === draft.note &&
-    other.querySelector("p:last-child").textContent === card.querySelector("p:last-child").textContent
-  );
-  if (matching) matching.remove();
-  card.querySelector("blockquote").removeAttribute("tabindex");
-  board.prepend(card);
-  boardStatus.textContent = "Your postcard is now public.";
-  message.value = "";
-  signature.value = "";
-  resetPreview();
-  buttons.forEach(button => button.disabled = false);
-  setAvailability(true);
-  boardStatus.tabIndex = -1;
-  boardStatus.focus();
-  boardStatus.scrollIntoView({ block: "center" });
-});

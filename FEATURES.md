@@ -7,7 +7,7 @@
   - [x] Four covers shuffle every six seconds with horizontal movement, fading captions and pause, play and next controls.
   - [x] A compact masthead, Warm Oat margins and taupe borders frame the homepage. Links use palette colors for visited, hover, focus and active states.
   - [x] Matching frames use 4:5 desktop crops and square mobile crops with a screen-height limit. Covers have a warm filter. On mobile, Busan uses the bottom of the frame and Osaka uses the center.
-  - [x] Warm Oat footer credits Helen Yu and links to the top. Reduced motion disables smooth scrolling and autoplay by default.
+  - [x] Warm Oat footer credits POSTMARK and links to the top. Reduced motion disables smooth scrolling and autoplay by default.
   - [x] The borderless footer blends into the outer margins. Navigation uses three equal columns. The slideshow and footer controls use text colors and keyboard focus underlines.
   - [x] City cards lift and change title and border colors on hover when motion is enabled.
   - [x] Each card opens its matching chapter in cityindex.html.
@@ -20,16 +20,11 @@
   - [x] Osaka — A Brief Encounter
 - [x] A Letter — Notes from Elsewhere pairs the three supplied letter paragraphs with a 12-photo shuffle with three pictures per city and a consistent 4:5 crop on all screens with matching captions, Pause and Next controls and a responsive postal seal.
   - [x] From Wherever You Are prepares a visitor photo, message, signature and editable place/date seal with preview, rewrite and delete controls.
-  - [x] The Mailbox displays visitor cards sized like the City Index. PHP re-encodes published JPEGs.
   - [x] Download postcard creates an 1800 × 1200 PNG locally from the private preview, including the photo, stamp, place, date, note and signature.
-  - [ ] Verify i6 GD and storage after deployment.
 - [x] City navigation uses its original photos. Independent stamps feature Tokyo Tower, the Seoul cover, the Busan promenade and the Osaka arcade.
-- [x] Dear Postmark lets readers choose any gallery photo, preview their note and optionally sign it. The picker, preview and board use responsive 4:5 portrait crops.
-- [x] The Postbox publishes new mail immediately through PHP and keeps older pending notes private.
-- [x] Colored postcard previews include a photo stamp, Rewrite, Delete draft and Mail postcard. Confirmed publication triggers the same stamp and flight animation as the gallery.
-- [x] Shared Postbox settings route the configured GitHub Pages origin to the i6 PHP backend. Two local origins passed browser read and post tests.
-- [ ] Verify cross-origin mailing between live GitHub Pages and i6.
-- [ ] Verify private storage, immediate publication and removal on the live i6 server.
+- [x] Dear Postmark lets readers choose any gallery photo, preview their note and optionally sign it. Both postcard forms support private previews, rewriting and deleting drafts.
+- [x] Git excludes local settings, submissions, backups and the private prompt log. The site runs without server configuration.
+- [x] The Postbox and The Mailbox explain that public sharing may come later. All postcard content stays in the browser.
 - [x] Both private previews maintain a 3:2 landscape layout. Long notes scroll within the message area.
 - [x] City chapters use centered mobile covers capped at 78% or 20rem with the desktop square crop. The mobile Letter seal sits beside the signature.
 - [ ] Responsive layout, accessibility and link checks

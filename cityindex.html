@@ -306,7 +306,7 @@
             <textarea id="note" rows="4" maxlength="300" required placeholder="This reminds me of…"></textarea>
             <label class="label" for="signature">Signature (optional)</label>
             <input id="signature" maxlength="40" autocomplete="off" placeholder="A fellow traveler">
-            <p id="privacy"></p>
+            <p id="privacy">Your note stays in this browser. Preview it, rewrite it or delete the draft.</p>
             <button type="submit" id="send-note">Preview postcard</button>
           </div>
         </div>
@@ -314,14 +314,11 @@
       <p role="status" id="note-status"></p>
       <div id="preview" tabindex="-1"></div>
       <div id="draft-controls" hidden>
-        <p id="mail-warning"></p>
-        <button type="button" id="publish" disabled>Mail postcard ↗</button>
         <button type="button" id="rewrite">Rewrite</button>
         <button type="button" id="discard">Delete draft</button>
       </div>
       <h3>The Postbox</h3>
-      <p id="board-status" role="status">Enable JavaScript to view the correspondence.</p>
-      <div id="board"></div>
+      <p class="mailbox-note">The Postbox may open for public sharing someday. For now, you can preview your postcard privately above.</p>
     </section>
   </main>
 
@@ -342,14 +339,14 @@
         </div>
         <p></p>
         <form method="dialog">
-          <button autofocus aria-label="Mail postcard animation and close viewer">Mail postcard ↗</button>
+          <button autofocus aria-label="Play the mailing animation and close the viewer">Preview mailing ↗</button>
         </form>
       </figcaption>
     </figure>
   </dialog>
 
   <footer class="line label">
-    <span>© Helen Yu</span>
+    <span>© POSTMARK</span>
     <strong>POSTMARK</strong>
     <a href="#top">Back to top ↑</a>
   </footer>
