@@ -1,0 +1,171 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POSTMARK — A Letter</title>
+  <meta name="description" content="A letter from POSTMARK by Helen Yu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Sans:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/reveal.js"></script>
+  <script defer src="js/postcard.js"></script>
+  <script defer src="js/cover.js"></script>
+  <script defer src="js/download.js"></script>
+  <script defer src="js/letter.js"></script>
+</head>
+<body id="top">
+  <header>
+    <h1>POSTMARK</h1>
+    <div class="line label">
+      <span>Places, moments &amp; memories</span>
+      <span>Japan / Korea</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="index.html">Collection</a>
+      <a href="cityindex.html">City Index</a>
+      <a href="letter.html" aria-current="page">A Letter</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid stationery">
+      <section class="print" aria-label="Photographs from the four cities">
+        <figure>
+          <img src="images/Busan/2026_summer/S__36757680_0.jpg" alt="A cup and slice of cake beside a small lamp overlooking the sea.">
+          <figcaption class="label">Busan <span lang="ko">부산</span> / Summer 2026</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Tokyo/2025_summer/S__36757656_0.jpg" alt="Fruit dessert and iced coffee on a café table.">
+          <figcaption class="label">Tokyo <span lang="ja">東京</span> / Summer 2025</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Seoul/3_2025_summer/S__36757727_0.jpg" alt="Toast and coffee on a tray.">
+          <figcaption class="label">Seoul <span lang="ko">서울</span> / Summer 2025</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Osaka/2024_winter/S__36757693_0.jpg" alt="A red lantern beneath the roof of a shopping arcade.">
+          <figcaption class="label">Osaka <span lang="ja">大阪</span> / Winter 2024</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Tokyo/2024_summer/S__36757634_0.jpg" alt="Tokyo Tower illuminated from below">
+          <figcaption class="label">Tokyo <span lang="ja">東京</span> / Summer 2024</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Seoul/1_2024_winter/S__36757710_0.jpg" alt="Tiled roofs along a narrow lane">
+          <figcaption class="label">Seoul <span lang="ko">서울</span> / Winter 2024</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Busan/2026_summer/S__36757683_0.jpg" alt="White lighthouse on a breakwater">
+          <figcaption class="label">Busan <span lang="ko">부산</span> / Summer 2026</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Osaka/2025_summer/S__36757705_0.jpg" alt="Buildings reflected in the canal">
+          <figcaption class="label">Osaka <span lang="ja">大阪</span> / Summer 2025</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Tokyo/2026_summer/S__36757665_0.jpg" alt="Lantern outside a wooden entrance">
+          <figcaption class="label">Tokyo <span lang="ja">東京</span> / Summer 2026</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Seoul/5_2026_summer/S__36757744_0.jpg" alt="Narrow street with overhead wires">
+          <figcaption class="label">Seoul <span lang="ko">서울</span> / Summer 2026</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Busan/2026_summer/S__36757689_0.jpg" alt="People on the beachfront promenade">
+          <figcaption class="label">Busan <span lang="ko">부산</span> / Summer 2026</figcaption>
+        </figure>
+        <figure hidden>
+          <img loading="lazy" src="images/Osaka/2025_summer/S__36757704_0.jpg" alt="Colorful illuminated entrance to a shopping street">
+          <figcaption class="label">Osaka <span lang="ja">大阪</span> / Summer 2025</figcaption>
+        </figure>
+        <div class="controls" hidden>
+          <button id="toggle" type="button">Pause</button>
+          <button id="next" type="button" aria-label="Next photograph">→</button>
+        </div>
+      </section>
+      <section id="letter">
+        <div>
+          <p class="label">A letter from Postmark</p>
+          <h2>Notes from Elsewhere.</h2>
+          <p>POSTMARK began as a little collection of places I love and moments I wish to keep. To me, traveling is not always about discovering somewhere new, but finding something new in somewhere familiar.</p>
+          <p>I've shared a little of my world with you, and now I'd love to discover a little of yours. Wherever you may be, there's always a story worth sharing.</p>
+          <p>Perhaps this is the beginning of our correspondence.</p>
+          <p class="signature">Helen Yu</p>
+        </div>
+        <div class="seal" aria-hidden="true">Japan<span>Postmark</span>Korea</div>
+      </section>
+    </div>
+
+    <section class="letters" aria-labelledby="write-heading">
+      <p class="label">Outgoing mail</p>
+      <h2 id="write-heading">From Wherever You Are.</h2>
+      <p class="invitation">Choose a photograph of your own. What would you write on the back?</p>
+      <form id="letter-form" hidden>
+        <div class="writing-desk">
+          <div class="chosen">
+            <label class="photo-window" for="upload">
+              <span>＋ Choose your photograph</span>
+              <img id="local-photo" alt="Your selected photograph" hidden>
+            </label>
+            <input type="file" accept="image/jpeg,image/png,image/webp" id="upload" required aria-label="Your photograph">
+            <p class="hint">JPEG, PNG or WebP · Up to 10 MB</p>
+          </div>
+          <div class="message">
+            <fieldset>
+              <legend class="label">Edit your postmark</legend>
+              <label>Place<input name="place" required maxlength="24" placeholder="City or town"></label>
+              <label>Date<input type="date" name="date" required></label>
+            </fieldset>
+            <label for="letter-note" class="label">Your message</label>
+            <textarea id="letter-note" name="note" rows="4" required maxlength="300" placeholder="Dear Postmark,"></textarea>
+            <label for="letter-name" class="label">Signature</label>
+            <input id="letter-name" name="signature" required maxlength="40" placeholder="A name or pen name">
+            <p class="hint">Preview your postcard to save it as an image or mail it to the public mailbox.</p>
+            <button class="mail-action">Preview postcard</button>
+          </div>
+        </div>
+      </form>
+      <noscript>Enable JavaScript to write a postcard and read the mailbox.</noscript>
+      <p id="letter-status" role="status"></p>
+      <div id="letter-preview" tabindex="-1"></div>
+      <div id="letter-actions" hidden>
+        <p>Downloading keeps your postcard private. Mailing makes your photo, message, signature, place and date public immediately. Only share a photo you have permission to publish.</p>
+        <a id="download-letter" class="mail-action" download="postmark.png" hidden>Download postcard ↓</a>
+        <button class="mail-action" id="mail-letter" disabled>Mail postcard ↗</button>
+        <button id="edit-letter">Rewrite</button>
+        <button id="delete-letter">Delete draft</button>
+      </div>
+    </section>
+
+    <section class="letters" aria-labelledby="mailbox-title">
+      <p class="label">Incoming mail</p>
+      <h2 id="mailbox-title" tabindex="-1">The Mailbox.</h2>
+      <p id="mailbox-status" role="status"></p>
+      <div id="mailbox"></div>
+    </section>
+
+    <template id="visitor-card">
+      <div class="reader-card">
+        <img alt="" loading="lazy">
+        <div>
+          <div class="postage">
+            <div class="photo-stamp"><img alt=""><span>POSTMARK</span></div>
+            <div class="seal" aria-hidden="true"><div>POSTMARK</div><span></span><div class="year"></div></div>
+          </div>
+          <p class="label"></p>
+          <blockquote></blockquote>
+          <p class="signed"></p>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="line label">
+    <span>© Helen Yu</span>
+    <strong>POSTMARK</strong>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

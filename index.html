@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POSTMARK — The Collection</title>
+  <meta name="description" content="A personal photography journal from Tokyo, Seoul, Busan and Osaka.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Sans:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/reveal.js"></script>
+  <script defer src="js/cover.js"></script>
+</head>
+<body id="top">
+  <header>
+    <h1>POSTMARK</h1>
+    <div class="line label">
+      <span>Places, moments &amp; memories</span>
+      <span>Japan / Korea</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Collection</a>
+      <a href="cityindex.html">City Index</a>
+      <a href="letter.html">A Letter</a>
+    </nav>
+  </header>
+
+  <main id="collection">
+    <div class="grid opening">
+      <section class="print" aria-label="Cover photographs">
+        <figure>
+          <img src="images/Cover/tokyo.jpg" alt="A green roof among bare trees beyond a field of golden grass in Tokyo.">
+          <figcaption class="label">Fig. 01 — Tokyo <span lang="ja">東京</span></figcaption>
+        </figure>
+        <figure hidden>
+          <img src="images/Cover/seoul.jpg" alt="Blue buses on a Seoul street with a tower visible between the buildings.">
+          <figcaption class="label">Fig. 02 — Seoul <span lang="ko">서울</span></figcaption>
+        </figure>
+        <figure hidden>
+          <img src="images/Busan/2026_summer/S__36757683_0.jpg" alt="A white lighthouse on a rocky breakwater in Busan.">
+          <figcaption class="label">Fig. 03 — Busan <span lang="ko">부산</span></figcaption>
+        </figure>
+        <figure hidden>
+          <img src="images/Osaka/2024_winter/S__36757693_0.jpg" alt="A giant red lantern hangs beneath the arched roof of an Osaka shopping arcade.">
+          <figcaption class="label">Fig. 04 — Osaka <span lang="ja">大阪</span></figcaption>
+        </figure>
+        <div class="controls" hidden>
+          <button id="toggle" type="button">Pause</button>
+          <button id="next" type="button" aria-label="Next photograph">→</button>
+        </div>
+      </section>
+
+      <section id="letter">
+        <div>
+          <p class="label">A letter from Postmark</p>
+          <h2>Some places stay with us.</h2>
+          <p>Consider this a collection of postcards never sent. Each photograph carries a memory, each city holds a story, and each return offers something new to discover. POSTMARK is a growing archive of my travels through Japan and South Korea, dedicated to the places and moments I wish to keep a little longer.</p>
+        </div>
+        <div class="seal" aria-hidden="true">Japan<span>Postmark</span>Korea</div>
+      </section>
+    </div>
+
+    <section id="cities">
+      <div class="line">
+        <h2>Places I return to.</h2>
+        <p class="label">City index / 01–04</p>
+      </div>
+      <div class="grid">
+        <article>
+          <a href="cityindex.html#tokyo">
+            <img loading="lazy" src="images/Tokyo/2026_summer/S__36757665_0.jpg" alt="Sunlight falls across a wooden entrance with a hanging lantern.">
+            <p class="label">001 — Japan</p>
+            <h3>Tokyo <span lang="ja">東京</span></h3>
+            <p>The Familiar Unknown</p>
+          </a>
+        </article>
+        <article>
+          <a href="cityindex.html#seoul">
+            <img loading="lazy" src="images/Seoul/1_2024_winter/S__36757710_0.jpg" alt="Traditional tiled roofs along a narrow lane in Seoul.">
+            <p class="label">002 — South Korea</p>
+            <h3>Seoul <span lang="ko">서울</span></h3>
+            <p>In Motion</p>
+          </a>
+        </article>
+        <article>
+          <a href="cityindex.html#busan">
+            <img loading="lazy" src="images/Busan/2026_summer/S__36757689_0.jpg" alt="People along the beach with Busan’s skyline across the water.">
+            <p class="label">003 — South Korea</p>
+            <h3>Busan <span lang="ko">부산</span></h3>
+            <p>Between City and Sea</p>
+          </a>
+        </article>
+        <article>
+          <a href="cityindex.html#osaka">
+            <img loading="lazy" src="images/Osaka/2025_summer/S__36757705_0.jpg" alt="Buildings and signs reflected in an Osaka canal at dusk.">
+            <p class="label">004 — Japan</p>
+            <h3>Osaka <span lang="ja">大阪</span></h3>
+            <p>A Brief Encounter</p>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="line label">
+    <span>© Helen Yu</span>
+    <strong>POSTMARK</strong>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
